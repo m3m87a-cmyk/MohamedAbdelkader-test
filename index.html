@@ -174,4 +174,4 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 addEventListener("popstate",e=>route(e.state?e.state.r:""));
 (function(){const u=new URLSearchParams(location.search).get("r");go(u!==null?u:location.hash.slice(1),false)})();
 let hidT;addEventListener("scroll",()=>{const t=document.querySelector(".top");if(scrollY<=10){clearTimeout(hidT);t.classList.remove("hid");return}t.classList.add("hid");clearTimeout(hidT);hidT=setTimeout(()=>t.classList.remove("hid"),400)},{passive:true});
-</script><script src="auth.js?v=2"></script></body></html>
+</script><script src="auth.js?v=3"></script></body></html>
