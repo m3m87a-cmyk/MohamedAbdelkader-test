@@ -76,5 +76,5 @@ async function usersUI(){const m=modal(`<div class="hd"><span>👥 المستخ�
 document.getElementById("accb").onclick=e=>{e.preventDefault();menu()};document.getElementById("outb").onclick=e=>{e.preventDefault();logout()};
 window.__auth={login,logout,get me(){return ME}};
 overlay();
-(async()=>{const h=location.hash;if(/access_token=/.test(h)){try{const q=new URLSearchParams(h.slice(1));const t=q.get("access_token");const u=await api("/auth/v1/user",{headers:{Authorization:"Bearer "+t}});setSess({access_token:t,refresh_token:q.get("refresh_token"),expires_in:+q.get("expires_in")||3600,user:u});history.replaceState(null,"",location.pathname+location.search)}catch(e){}}loadMe()})();
+(async()=>{const h=window.__H||location.hash;if(/error_description=/.test(h)){try{alert("رابط الدخول منتهي أو استخدم من قبل. اطلب رابطا جديدا")}catch(e){}history.replaceState(null,"",location.pathname+location.search)}if(/access_token=/.test(h)){try{const q=new URLSearchParams(h.slice(1));const t=q.get("access_token");const u=await api("/auth/v1/user",{headers:{Authorization:"Bearer "+t}});setSess({access_token:t,refresh_token:q.get("refresh_token"),expires_in:+q.get("expires_in")||3600,user:u});history.replaceState(null,"",location.pathname+location.search)}catch(e){alert("تعذر إكمال الدخول، اطلب رابطا جديدا")}}loadMe()})();
 })();
