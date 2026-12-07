@@ -186,4 +186,4 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 addEventListener("popstate",e=>route(e.state?e.state.r:""));
 addEventListener("DOMContentLoaded",()=>{if(/access_token=|error_description=/.test(window.__H||""))return;const u=new URLSearchParams(location.search).get("r");go(u!==null?u:location.hash.slice(1),false)});
 let hidT;addEventListener("scroll",()=>{const t=document.querySelector(".top");if(scrollY<=10){clearTimeout(hidT);t.classList.remove("hid");return}t.classList.add("hid");clearTimeout(hidT);hidT=setTimeout(()=>t.classList.remove("hid"),400)},{passive:true});
-</script><script src="auth.js?v=7"></script></body></html>
+</script><script src="auth.js?v=8"></script></body></html>
