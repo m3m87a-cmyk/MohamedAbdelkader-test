@@ -65,7 +65,7 @@ apps:[
 ],
 appPages:{
  mushaf:{t:"مصحف المدينة التفاعلي",btn:"تطبيق مصحف المدينة",c:"#1d5fa8",desc:"المصحف بتلاوة وتفسير وفواصل، مجاني لوجه الله. شاهد الفيديو الذي يشرح التطبيق ثم افتحه.",vid:"WLI0nhypTUE",yt:"https://youtube.com/shorts/WLI0nhypTUE",url:MUSHAF,live:{u:"https://m3m87a-cmyk.github.io/mushaf/sw.js",re:"mushaf-madinah-(v\\d+)"}},
- hisasi:{t:"حصصي",btn:"تطبيق حصصي",c:"#c2570c",desc:"تطبيق لإدارة الدروس الخصوصية: متابعة الطلاب والحصص والمستحقات في مكان واحد. شاهد الفيديو الذي يشرح مميزاته ثم افتح التطبيق.",vid:"LPKx1BqdHmk",yt:"https://youtube.com/shorts/LPKx1BqdHmk",url:"https://hisasi.web.app"}},
+ hisasi:{t:"حصصي",btn:"تطبيق حصصي",c:"#c2570c",desc:"تطبيق لإدارة الدروس الخصوصية: متابعة الطلاب والحصص والمستحقات في مكان واحد. شاهد الفيديو الذي يشرح مميزاته ثم افتح التطبيق.",vid:"KecLJWRhtoM",yt:"https://youtube.com/shorts/KecLJWRhtoM",url:"https://hisasi.web.app"}},
 extra:[]
 };
 /* دمج الشروحات في الفيديوهات (قرار 7 ديسمبر): لا يوجد قسم شروحات */
