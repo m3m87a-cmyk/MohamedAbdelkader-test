@@ -6,7 +6,7 @@ const H=(extra,tok)=>Object.assign({apikey:SB.key,"Content-Type":"application/js
 let S=null,ME=null;
 try{S=JSON.parse(sessionStorage.getItem(SK)||"null")}catch(e){}
 const save=()=>{if(S)sessionStorage.setItem(SK,JSON.stringify(S));else sessionStorage.removeItem(SK)};
-const toEmail=u=>{u=(u||"").trim();if(u.includes("@"))return u.toLowerCase();let d=u.replace(/[^\d]/g,"");if(d.startsWith("00"))d=d.slice(2);if(/^05\d{8}$/.test(d))d="966"+d.slice(1);else if(/^01\d{9}$/.test(d))d="20"+d.slice(1);return d+"@m.platform"};
+const toEmail=u=>{u=(u||"").trim();if(u.includes("@"))return u.toLowerCase();let d=u.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[^\d]/g,"");if(d.startsWith("00"))d=d.slice(2);if(/^05\d{8}$/.test(d))d="966"+d.slice(1);else if(/^01\d{9}$/.test(d))d="20"+d.slice(1);return d+"@m.platform"};
 async function api(path,opt){opt=opt||{};const r=await fetch(SB.url+path,{method:opt.method||"GET",headers:H(opt.headers,opt.anon?null:(S&&S.access_token)),body:opt.body?JSON.stringify(opt.body):undefined});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&(j.msg||j.message||j.error_description||j.error))||("HTTP "+r.status));return j}
 const rest=(t,opt)=>api("/rest/v1/"+t,opt);
 async function resolveEmail(u){const e=toEmail(u);try{const r=await api("/rest/v1/rpc/login_email",{method:"POST",anon:true,body:{u:(u||"").trim().toLowerCase(),e}});return r||e}catch(x){return e}}
@@ -44,7 +44,7 @@ const pwf=(id,lab)=>`<label>${lab}</label><div class="pw"><input id="${id}" type
 function eyes(m){m.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const i=m.querySelector("#"+b.dataset.eye);i.type=i.type=="password"?"text":"password"})}
 const bioOK=async()=>{try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}};
 const bioGet=()=>{try{return JSON.parse(localStorage.getItem(BK)||"null")}catch(e){return null}};
-async function login(u,p){const email=await resolveEmail(u);const j=await api("/auth/v1/token?grant_type=password",{method:"POST",anon:true,body:{email,password:p}});setSess(j);await loadMe();return j}
+async function login(u,p){const email=await resolveEmail(u);let j;try{j=await api("/auth/v1/token?grant_type=password",{method:"POST",anon:true,body:{email,password:p}})}catch(x){if(p!==p.trim())j=await api("/auth/v1/token?grant_type=password",{method:"POST",anon:true,body:{email,password:p.trim()}});else throw x}setSess(j);await loadMe();return j}
 async function loginUI(){const bio=bioGet(),bok=bio&&await bioOK();
  const m=modal(`<div class="hd"><span>🔐 تسجيل الدخول</span><button type="button" id="x">إغلاق ✕</button></div><form id="f" autocomplete="off"><label>اسم المستخدم (رقم الجوال أو البريد)</label><input id="u" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" required>${pwf("p","كلمة السر")}<div class="er" id="er"></div><button class="bt" type="submit">دخول</button>${bok?'<button class="bt s2" type="button" id="b">🖐 الدخول بالبصمة</button>':""}<button class="bt s3" type="button" id="r">إنشاء حساب متابع</button></form><div class="ft">كلمة السر ${MINP} خانات على الأقل، أرقام أو حروف أو رموز. لا يحفظ المتصفح بياناتك.</div>`);
  eyes(m);$(m,"#x").onclick=()=>m.remove();const er=$(m,"#er");

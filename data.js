@@ -20,7 +20,10 @@ grades:[
    videos:[{t:"فيديو لغتي - وحدة مدرستي (ص ف س ق ت ح)",u:V("1ypAiuEHGtQCoLq0gBBt0wc8CnGYfkYAR"),ty:"فيديو"}],
    explain:[],
    inter:[{t:"ملزمة تفاعلية - التطبيقات الكتابية - حركة الفتح",u:B("3-lughati-grade1-writing-booklet-fatha.html"),ty:"تفاعلي"},{t:"اختبار قصير تفاعلي - الفصل الأول",u:B("1-lughati-grade1-term1-quiz.html"),ty:"تفاعلي"}],
-   games:[{t:"رحلة الحروف - وحدة مدرستي",u:B("10-lughati-grade1-letters-game.html"),ty:"لعبة"},GAME_LS]}}]},
+   games:[{t:"رحلة الحروف - وحدة مدرستي",u:B("10-lughati-grade1-letters-game.html"),ty:"لعبة"},GAME_LS]}},
+  {n:"الرياضيات",i:"math",items:{books:[],
+   sheets:[{t:"تدريبات رياضيات أول ابتدائي - الفترة الثانية",u:"files/21-g1-math-practice-p2.pdf",ty:"PDF",tm:1}],
+   videos:[],explain:[],inter:[],games:[]}}]},
  {id:"g2",st:"p",n:"الصف الثاني الابتدائي",c:"#1d6fa5",subjects:[
   {n:"لغتي",i:"read",items:{
    books:[{t:"كتاب لغتي التفاعلي - الفترة الأولى",u:B("4-1-lughati-grade2-term1.html"),ty:"كتاب تفاعلي"},{t:"كتاب لغتي التفاعلي - الفترة الثانية",u:B("1-lughati-grade2-term2.html"),ty:"كتاب تفاعلي"}],
