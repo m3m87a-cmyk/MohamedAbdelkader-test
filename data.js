@@ -34,7 +34,7 @@ grades:[
    games:[GAME_LS]}},
   {n:"الرياضيات",i:"math",items:{
    books:[{t:"كتاب الرياضيات التفاعلي - الفترة الثانية",u:B("1-math-grade2-term2.html"),ty:"كتاب تفاعلي"}],
-   sheets:[{t:"تدريبات الرياضيات - الفترة الثانية",u:P("g2-math-training-p2.pdf"),ty:"PDF"},{t:"الطرح بإعادة التجميع ص (142 : 143) صف 2 ف 1 ط 2026",u:P("g2-math-tarh-tajmi3.pdf"),ty:"PDF"}],
+   sheets:[{t:"تدريبات الرياضيات - الفترة الثانية",u:P("g2-math-training-p2.pdf"),ty:"PDF"},{t:"الطرح بإعادة التجميع صـ (142 : 143) صف 2 ف 1 ط 2026",u:P("g2-math-tarh-tajmi3.pdf"),ty:"PDF"}],
    videos:[{t:"فيديو - الطرح بإعادة التجميع رياضيات ثاني",u:"player.html?y=Gt9_xRlApvc&v=1",yt:"https://youtu.be/Gt9_xRlApvc",ty:"فيديو",tm:1},{t:"فيديو مراجعة الرياضيات - الفترة الثانية",u:V("1xO9G5tMvjlFqigQbq3y786hQ_yDLzUqr"),ty:"فيديو"}],
    explain:[],inter:[{t:"درس تفاعلي - الطرح بإعادة التجميع رياضيات ثاني",u:P("20-g2-math-regroup-lesson.html"),ty:"تفاعلي",tm:1}],games:[]}}]},
  {id:"g3",st:"p",n:"الصف الثالث الابتدائي",c:"#2f8f3a",subjects:[]},
