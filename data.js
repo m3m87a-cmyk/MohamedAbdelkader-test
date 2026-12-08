@@ -15,7 +15,7 @@ sections:[
 stages:[{k:"p",n:"المرحلة الابتدائية"},{k:"m",n:"المرحلة المتوسطة"}],
 grades:[
  {id:"g1",st:"p",n:"الصف الأول الابتدائي",c:"#0e7c66",subjects:[
-  {n:"لغتي",i:"read",items:{books:[],
+  {n:"لغتي",i:"read",items:{books:[{t:"كتاب لغتي التفاعلي - الفصل الأول",u:"https://m3m87a-cmyk.github.io/books/1-lughati-grade1-term1-full.html",ty:"كتاب تفاعلي"}],
    sheets:[{t:"أوراق عمل لغتي - وحدة مدرستي",u:P("g1-madrasati-sheets.pdf"),ty:"PDF"},{t:"اختبار قصير لغتي - ثلاث صفحات",u:P("g1-quiz-3pages.pdf"),ty:"PDF"}],
    videos:[{t:"فيديو لغتي - وحدة مدرستي (ص ف س ق ت ح)",u:V("1ypAiuEHGtQCoLq0gBBt0wc8CnGYfkYAR"),ty:"فيديو"}],
    explain:[],
