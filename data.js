@@ -21,12 +21,12 @@ grades:[
    explain:[],
    inter:[{t:"ملزمة تفاعلية - التطبيقات الكتابية - حركة الفتح",u:B("3-lughati-grade1-writing-booklet-fatha.html"),ty:"تفاعلي"},{t:"اختبار قصير تفاعلي - الفصل الأول",u:B("1-lughati-grade1-term1-quiz.html"),ty:"تفاعلي"}],
    games:[{t:"رحلة الحروف - وحدة مدرستي",u:B("10-lughati-grade1-letters-game.html"),ty:"لعبة"},GAME_LS]}},
-  {n:"الرياضيات",i:"math",items:{books:[],
+  {n:"الرياضيات",i:"math",items:{books:[{t:"كتاب الرياضيات التفاعلي - الفصل الأول (كامل)",u:"https://m3m87a-cmyk.github.io/books/1-math-grade1-term1-full.html",ty:"كتاب تفاعلي"}],
    sheets:[{t:"تدريبات رياضيات أول ابتدائي - الفترة الثانية",u:"files/21-g1-math-practice-p2.pdf",ty:"PDF",tm:1}],
    videos:[],explain:[],inter:[],games:[]}}]},
  {id:"g2",st:"p",n:"الصف الثاني الابتدائي",c:"#1d6fa5",subjects:[
   {n:"لغتي",i:"read",items:{
-   books:[{t:"كتاب لغتي التفاعلي - الفترة الأولى",u:B("4-1-lughati-grade2-term1.html"),ty:"كتاب تفاعلي"},{t:"كتاب لغتي التفاعلي - الفترة الثانية",u:B("1-lughati-grade2-term2.html"),ty:"كتاب تفاعلي"}],
+   books:[{t:"كتاب لغتي التفاعلي - الفترة الأولى",u:B("4-1-lughati-grade2-term1.html"),ty:"كتاب تفاعلي"},{t:"كتاب لغتي التفاعلي - الفترة الثانية",u:B("1-lughati-grade2-term2.html"),ty:"كتاب تفاعلي"},{t:"كتاب لغتي التفاعلي - الفصل الأول (كامل)",u:"https://m3m87a-cmyk.github.io/books/1-lughati-grade2-term1-full.html",ty:"كتاب تفاعلي"}],
    sheets:[{t:"أوراق التدريب الذاتي - الفترة الثانية",u:P("g2-selftrain-p2.pdf"),ty:"PDF"},{t:"إملاء الأسبوع 16",u:P("g2-imla-w16.pdf"),ty:"PDF"},{t:"إملاء الأسبوع 15",u:P("g2-imla-w15.pdf"),ty:"PDF"}],
    videos:[{t:"مراجعة لغتي - الفترة الثانية",u:V("1b7Igxi6AktrATcjc7YwTCptLt0U9SscM"),ty:"فيديو"},{t:"فيديو درس من أنا",u:V("1yv2KqNl6bq3kG-6JpvHle1oKKblMsl6e"),ty:"فيديو"},{t:"فيديو التقويم التجميعي 4",u:V("17F0Y_vOkf6f35rPNo7qSijjGKqubK04V"),ty:"فيديو"}],
    explain:[{t:"شرح أوراق عمل لغتي (3 إلى 6)",u:V("1l3KsHFgz_sCVlMFRD2pwyVWk-AXJ835S"),ty:"فيديو شرح"}],
