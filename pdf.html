@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منصة الأستاذ محمد عبدالقادر البحيري</title><link rel="icon" href="7-photo.png">
+<style>*{box-sizing:border-box;margin:0}body{background:#0f1d18;color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:#fffdf5;border-bottom:4px solid #b8860b}header a{color:#0b4a37;font-weight:900;text-decoration:none;font-size:clamp(15px,3vw,21px);padding:10px 16px;border:3px solid #0b4a37;border-radius:24px}header img{height:60px;width:60px;border-radius:50%;object-fit:cover}
+main{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}iframe{width:100%;max-width:1100px;height:80vh;background:#fff;border:0;border-radius:12px}
+#dl{background:#b8860b;color:#fff;border-radius:24px;padding:12px 26px;font-weight:900;text-decoration:none;font-size:20px}#msg{font-size:20px;font-weight:700;padding:30px;text-align:center}</style></head><body>
+<header><a href="index.html">منصة الأستاذ محمد عبدالقادر البحيري</a><img src="7-photo.png" alt="محمد عبدالقادر البحيري"></header>
+<main><div id="msg">جارٍ تحميل الملف…</div><a id="dl" style="display:none">تنزيل الملف PDF</a><iframe id="v" style="display:none"></iframe></main>
+<script>
+const Q=new URLSearchParams(location.search),f=Q.get("f")||"",t=Q.get("t")||"ملف";
+document.title=t+" | منصة الأستاذ محمد عبدالقادر البحيري";
+if(!/^[\w.-]+\.pdf\.b64$/.test(f)){document.getElementById("msg").textContent="رابط غير صحيح";}
+else fetch("files/"+f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(b=>{
+  const bin=atob(b.replace(/\s/g,"")),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+  const v=document.getElementById("v");v.src=url;v.style.display="block";
+  const d=document.getElementById("dl");d.href=url;d.download=t+".pdf";d.style.display="inline-block";
+  document.getElementById("msg").style.display="none";
+}).catch(()=>{document.getElementById("msg").textContent="تعذر تحميل الملف، حدّث الصفحة وحاول مرة أخرى."});
+</script></body></html>
