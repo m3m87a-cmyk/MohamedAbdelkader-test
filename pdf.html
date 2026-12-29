@@ -6,7 +6,7 @@ h1{font-size:clamp(20px,4.5vw,32px);line-height:1.5;text-align:center;color:#fff
 #dl{background:#b8860b;color:#fff;border-radius:24px;padding:13px 30px;font-weight:900;text-decoration:none;font-size:20px;display:none}
 #msg{font-size:20px;font-weight:700;padding:30px;text-align:center;line-height:1.8}
 #pages{width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
-canvas{width:100%;max-width:1000px;height:auto;background:#fff;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.45)}</style></head><body>
+canvas{direction:ltr;width:100%;max-width:1000px;height:auto;background:#fff;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.45)}</style></head><body>
 <header><a href="index.html">منصة الأستاذ محمد عبدالقادر البحيري</a><img src="7-photo.png" alt="محمد عبدالقادر البحيري"></header>
 <main><h1 id="title"></h1><a id="dl">تنزيل الملف PDF</a><div id="msg">جارٍ تحميل الملف…</div><div id="pages"></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -23,7 +23,7 @@ else fetch("files/"+f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(async b=
   const d=document.getElementById("dl");d.href=url;d.download=t+".pdf";d.style.display="inline-block";
   if(!window.pdfjsLib)throw 0;
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  const pdf=await pdfjsLib.getDocument({data:bytes}).promise;
+  const pdf=await pdfjsLib.getDocument({data:bytes,disableFontFace:true,useSystemFonts:false}).promise;
   const box=document.getElementById("pages");
   msg.textContent="جارٍ عرض الصفحات…";
   for(let n=1;n<=pdf.numPages;n++){
@@ -35,7 +35,7 @@ else fetch("files/"+f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(async b=
     const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
     c.setAttribute("aria-label",t+" - صفحة "+n);
     box.appendChild(c);
-    await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+    await page.render({canvasContext:c.getContext("2d"),viewport:vp,intent:"print"}).promise;
     if(n===1)msg.style.display="none";
   }
   msg.style.display="none";
