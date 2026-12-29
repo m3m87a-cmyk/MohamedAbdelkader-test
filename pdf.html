@@ -1,20 +1,43 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منصة الأستاذ محمد عبدالقادر البحيري</title><link rel="icon" href="7-photo.png">
-<style>*{box-sizing:border-box;margin:0}body{background:#0f1d18;color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:#fffdf5;border-bottom:4px solid #b8860b}header a{color:#0b4a37;font-weight:900;text-decoration:none;font-size:clamp(15px,3vw,21px);padding:10px 16px;border:3px solid #0b4a37;border-radius:24px}header img{height:60px;width:60px;border-radius:50%;object-fit:cover}
-main{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}iframe{width:100%;max-width:1100px;height:80vh;background:#fff;border:0;border-radius:12px}
-#dl{background:#b8860b;color:#fff;border-radius:24px;padding:12px 26px;font-weight:900;text-decoration:none;font-size:20px}#msg{font-size:20px;font-weight:700;padding:30px;text-align:center}</style></head><body>
+<style>*{box-sizing:border-box;margin:0}body{background:#0f1d18;color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:#fffdf5;border-bottom:4px solid #b8860b;position:sticky;top:0;z-index:5}header a{color:#0b4a37;font-weight:900;text-decoration:none;font-size:clamp(15px,3vw,21px);padding:10px 16px;border:3px solid #0b4a37;border-radius:24px}header img{height:56px;width:56px;border-radius:50%;object-fit:cover}
+main{max-width:1100px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 10px 32px}
+h1{font-size:clamp(20px,4.5vw,32px);line-height:1.5;text-align:center;color:#fff}
+#dl{background:#b8860b;color:#fff;border-radius:24px;padding:13px 30px;font-weight:900;text-decoration:none;font-size:20px;display:none}
+#msg{font-size:20px;font-weight:700;padding:30px;text-align:center;line-height:1.8}
+#pages{width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+canvas{width:100%;max-width:1000px;height:auto;background:#fff;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.45)}</style></head><body>
 <header><a href="index.html">منصة الأستاذ محمد عبدالقادر البحيري</a><img src="7-photo.png" alt="محمد عبدالقادر البحيري"></header>
-<main><div id="msg">جارٍ تحميل الملف…</div><a id="dl" style="display:none">تنزيل الملف PDF</a><iframe id="v" style="display:none"></iframe></main>
+<main><h1 id="title"></h1><a id="dl">تنزيل الملف PDF</a><div id="msg">جارٍ تحميل الملف…</div><div id="pages"></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-const Q=new URLSearchParams(location.search),f=Q.get("f")||"",t=Q.get("t")||"ملف";
+const Q=new URLSearchParams(location.search),f=Q.get("f")||"",t=(Q.get("t")||"ملف").replace(/\.pdf$/i,"");
 document.title=t+" | منصة الأستاذ محمد عبدالقادر البحيري";
-if(!/^[\w.-]+\.pdf\.b64$/.test(f)){document.getElementById("msg").textContent="رابط غير صحيح";}
-else fetch("files/"+f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(b=>{
+document.getElementById("title").textContent=t;
+const msg=document.getElementById("msg");
+if(!/^[\w.-]+\.pdf\.b64$/.test(f)){msg.textContent="رابط غير صحيح";}
+else fetch("files/"+f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(async b=>{
   const bin=atob(b.replace(/\s/g,"")),bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
-  const v=document.getElementById("v");v.src=url;v.style.display="block";
   const d=document.getElementById("dl");d.href=url;d.download=t+".pdf";d.style.display="inline-block";
-  document.getElementById("msg").style.display="none";
-}).catch(()=>{document.getElementById("msg").textContent="تعذر تحميل الملف، حدّث الصفحة وحاول مرة أخرى."});
+  if(!window.pdfjsLib)throw 0;
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:bytes}).promise;
+  const box=document.getElementById("pages");
+  msg.textContent="جارٍ عرض الصفحات…";
+  for(let n=1;n<=pdf.numPages;n++){
+    const page=await pdf.getPage(n);
+    const base=page.getViewport({scale:1});
+    const target=Math.min(box.clientWidth||1000,1000);
+    const scale=(target/base.width)*Math.min(window.devicePixelRatio||1,2);
+    const vp=page.getViewport({scale});
+    const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
+    c.setAttribute("aria-label",t+" - صفحة "+n);
+    box.appendChild(c);
+    await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+    if(n===1)msg.style.display="none";
+  }
+  msg.style.display="none";
+}).catch(()=>{msg.style.display="block";msg.textContent="تعذر عرض المعاينة، اضغط زر تنزيل الملف PDF لفتحه.";});
 </script></body></html>
