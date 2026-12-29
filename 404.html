@@ -3,5 +3,12 @@
 .c{background:#fff;border:4px solid #0b4a37;border-radius:28px;padding:28px 24px;max-width:420px}
 h1{color:#0b4a37;font-size:26px;margin:0 0 12px}p{color:#333;font-size:18px;font-weight:700;margin:0 0 18px}
 a{display:inline-block;background:#0b4a37;color:#fff;text-decoration:none;font-weight:900;font-size:20px;padding:12px 28px;border-radius:26px}</style></head>
-<body><div class="c"><h1>منصة الأستاذ محمد عبدالقادر البحيري</h1><p>هذا الرابط لم يعد متاحاً</p><a href="index.html">العودة إلى المنصة</a></div>
-<script>setTimeout(function(){location.replace("index.html"+location.search)},2500)</script></body></html>
+<body><div class="c"><h1>منصة الأستاذ محمد عبدالقادر البحيري</h1><p>هذا الرابط لم يعد متاحاً</p><a id="home" href="./">العودة إلى المنصة</a></div>
+<script>(function(){var p=location.pathname,m=p.match(/^(.*\/)s\/([^/]+)\/?$/),base=m?m[1]:p.replace(/[^/]*$/,""),slug=m?decodeURIComponent(m[2]):"",r="";
+if(slug==="students"||slug==="apps")r=slug;
+else if(/^st-[pm]$/.test(slug))r="st/"+slug.slice(3);
+else if(/^app-[a-z]+$/.test(slug))r="app/"+slug.slice(4);
+else{var g=slug.match(/^([gm]\d)(?:-t([12])(?:-(\d+)(?:-([a-z]+))?)?)?$/);if(g){r=g[1];if(g[2])r+="/t"+g[2];if(g[3]!==undefined)r+="/"+g[3];if(g[4])r+="/"+g[4]}}
+var dest=base+(r?"?r="+encodeURIComponent(r):"");
+document.getElementById("home").href=dest;
+if(r)location.replace(dest);else setTimeout(function(){location.replace(dest)},2500)})()</script></body></html>
