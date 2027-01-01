@@ -42,7 +42,7 @@ grades:[
  {id:"g4",st:"p",n:"الصف الرابع الابتدائي",c:"#8a5a12",subjects:[
   {n:"لغتي",i:"read",items:{books:[{t:"كتاب لغتي التفاعلي - الفترة الأولى",u:B("1-lughati-grade4-term1.html"),ty:"كتاب تفاعلي"}],sheets:[],videos:[],explain:[],inter:[],games:[]}},
   {n:"الرياضيات",i:"math",items:{books:[],sheets:[],exams:[{t:"اختبار الرياضيات صف رابع الفصل الأول الفترة الأولى طبعة 2026",u:P("g4-math-exam-t1-questions.pdf"),ty:"PDF",old:"sheets-0"},{t:"إجابات اختبار الرياضيات الفصل الأول الفترة الثانية طبعة 2026",u:P("g4-math-exam-t1-answers.pdf"),ty:"PDF",old:"sheets-1"}],videos:[],explain:[],inter:[],games:[]}}]},
- {id:"g5",st:"p",n:"الصف الخامس الابتدائي",c:"#c2570c",subjects:[]},
+ {id:"g5",st:"p",n:"الصف الخامس الابتدائي",c:"#c2570c",subjects:[{n:"الرياضيات",i:"math",items:{books:[],sheets:[],exams:[{t:"اختبار رياضيات محاكي (1) صف 5 ف 1 ط 2026",u:"pdf.html?f=64-g5-math-mock1.pdf.b64&t=%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A7%D8%AA%20%D9%85%D8%AD%D8%A7%D9%83%D9%8A%20%281%29%20%D8%B5%D9%81%205%20%D9%81%201%20%D8%B7%202026",ty:"PDF",tm:1}],videos:[],explain:[],inter:[],games:[]}}]},
  {id:"g6",st:"p",n:"الصف السادس الابتدائي",c:"#7a3f98",subjects:[
   {n:"لغتي",i:"read",items:{books:[{t:"الكتاب كاملا - الفصل الأول",u:B("1-lughati-grade6-term1-full.html"),ty:"كتاب تفاعلي"},{t:"الجزء الأول (ص 12 إلى 64)",u:B("1-lughati-grade6-term1-full.html"),ty:"كتاب تفاعلي"},{t:"الجزء الثاني (ص 65 إلى 121)",u:B("1-lughati-grade6-term1-full.html"),ty:"كتاب تفاعلي"},{t:"الجزء الثالث (ص 122 إلى 164)",u:B("1-lughati-grade6-term1-full.html"),ty:"كتاب تفاعلي"}],sheets:[],videos:[],explain:[],inter:[],games:[]}}]},
  {id:"m1",st:"m",n:"الصف الأول المتوسط",c:"#b23a48",subjects:[
